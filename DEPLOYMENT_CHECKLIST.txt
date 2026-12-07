@@ -1,0 +1,13 @@
+ELECTRA DEPLOYMENT CHECKLIST
+
+Before public launch:
+[ ] Choose hosting and review its pricing.
+[ ] Configure a persistent disk/volume at /var/data.
+[ ] Confirm ELECTRA_DATA_DIR points to that persistent mount.
+[ ] Configure HTTPS and a custom domain.
+[ ] Add authentication and per-user data isolation for multi-user use.
+[ ] Add database-backed records, backup/restore, and retention policy.
+[ ] Restrict upload size and validate CSVs (basic validation is included).
+[ ] Add monitoring, error logging, and operational alerts.
+[ ] Test upload, daily forecast, 30-day forecast, statistics, least squares,
+    reports, and restart/redeploy persistence on the chosen host.

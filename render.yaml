@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: electra-smart-energy
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ELECTRA_DATA_DIR
+        value: /var/data
+    disk:
+      name: electra-data
+      mountPath: /var/data
+      sizeGB: 1

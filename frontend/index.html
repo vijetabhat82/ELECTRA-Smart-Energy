@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ELECTRA | Intelligent Energy Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">⚡</div>
+            <div>
+                <h2>ELECTRA</h2>
+                <p>INTELLIGENT ENERGY</p>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#analytics" class="nav-link" data-page="analytics">
+                <span class="nav-icon">◉</span>
+                Analytics
+            </a>
+
+            <a href="#statistics" class="nav-link" data-page="statistics">
+                <span class="nav-icon">∑</span>
+                Statistics Lab
+            </a>
+
+            <a href="#leastSquares" class="nav-link" data-page="leastSquares">
+                <span class="nav-icon">ƒ</span>
+                Least Squares Lab
+            </a>
+
+            <a href="#forecast" class="nav-link" data-page="forecast">
+                <span class="nav-icon">⌁</span>
+                Forecasting
+            </a>
+
+            <a href="#records" class="nav-link" data-page="records">
+                <span class="nav-icon">▤</span>
+                Energy Records
+            </a>
+
+            <a href="#reports" class="nav-link" data-page="reports">
+                <span class="nav-icon">▧</span>
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="online-indicator">
+                <span class="online-dot"></span>
+                System operational
+            </div>
+
+            <p>Smart energy. Smarter future.</p>
+            <small>ELECTRA v3.0</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <span class="eyebrow">ENERGY INTELLIGENCE PLATFORM</span>
+
+                <h1 id="pageTitle">Energy Dashboard</h1>
+
+                <p id="pageDescription">
+                    Your electricity overview at a glance.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button id="themeToggle" class="theme-toggle">
+                    <span id="themeIcon">☾</span>
+                    <span id="themeText">Dark mode</span>
+                </button>
+
+                <div class="system-badge">
+                    <span class="online-dot"></span>
+                    System online
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboardPage" class="page-section active">
+
+            <section class="hero-banner">
+
+                <div class="hero-content">
+
+                    <span class="hero-tag">WELCOME TO ELECTRA 3.0</span>
+
+                    <h2>
+                        Power your decisions<br>
+                        with intelligent energy insights.
+                    </h2>
+
+                    <p>
+                        Monitor consumption, understand patterns
+                        and forecast tomorrow's energy needs.
+                    </p>
+
+                    <button class="hero-button"
+                        onclick="showPage('analytics')">
+                        Explore analytics <span>→</span>
+                    </button>
+
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-bolt">ϟ</div>
+                    <div class="hero-caption">SMART<br>ENERGY</div>
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD METRICS -->
+
+            <div class="section-title">
+
+                <div>
+                    <span class="eyebrow">PERFORMANCE OVERVIEW</span>
+                    <h2>Your energy at a glance</h2>
+                </div>
+
+                <span class="live-label">
+                    <span class="online-dot"></span>
+                    Live dataset
+                </span>
+
+            </div>
+
+
+            <div class="metric-grid">
+
+                <div class="metric-card blue-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">⚡</div>
+                        <span class="metric-caption">TOTAL USAGE</span>
+                    </div>
+
+                    <h3 id="totalUsage">-- kWh</h3>
+                    <p>Overall electricity consumption</p>
+                </div>
+
+
+                <div class="metric-card purple-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">◷</div>
+                        <span class="metric-caption">DAILY AVERAGE</span>
+                    </div>
+
+                    <h3 id="averageUsage">-- kWh</h3>
+                    <p>Average daily consumption</p>
+                </div>
+
+
+                <div class="metric-card green-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">₹</div>
+                        <span class="metric-caption">ESTIMATED BILL</span>
+                    </div>
+
+                    <h3 id="estimatedBill">₹ --</h3>
+                    <p>Estimated cost at ₹8 per unit</p>
+                </div>
+
+
+                <div class="metric-card orange-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">ϟ</div>
+                        <span class="metric-caption">PEAK USAGE</span>
+                    </div>
+
+                    <h3 id="peakUsage">-- kWh</h3>
+                    <p>Highest daily consumption</p>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CHART -->
+
+            <div class="surface-card chart-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">ENERGY PERFORMANCE</span>
+                        <h2>Consumption overview</h2>
+                        <p>Historical electricity consumption.</p>
+                    </div>
+
+                    <span class="chart-badge">LIVE DATA</span>
+
+                </div>
+
+                <div class="chart-box dashboard-chart-box">
+                    <canvas id="dashboardChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- SMART RECOMMENDATIONS -->
+
+            <div class="surface-card recommendations-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">SMART ENERGY ASSISTANT</span>
+                        <h2>Energy-saving recommendations</h2>
+                        <p>
+                            Suggestions based on your electricity
+                            consumption patterns.
+                        </p>
+                    </div>
+
+                    <div class="heading-symbol">✦</div>
+
+                </div>
+
+                <div id="recommendationsContainer">
+
+                    <div class="forecast-placeholder">
+                        <div class="forecast-icon">✦</div>
+
+                        <h3>Your energy insights will appear here</h3>
+
+                        <p>
+                            Upload your electricity dataset to receive
+                            personalized energy-saving suggestions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT + QUICK LINKS -->
+
+            <div class="content-grid">
+
+                <div class="surface-card overview-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="eyebrow">ABOUT YOUR PLATFORM</span>
+                            <h2>Meet ELECTRA</h2>
+                        </div>
+
+                        <div class="heading-symbol">⚡</div>
+
+                    </div>
+
+                    <p>
+                        ELECTRA transforms historical electricity data
+                        into meaningful insights. It combines machine
+                        learning, consumption analytics and forecasting
+                        to support smarter energy management.
+                    </p>
+
+                    <div class="feature-pills">
+                        <span>Data analytics</span>
+                        <span>Machine learning</span>
+                        <span>Energy forecasting</span>
+                    </div>
+
+                </div>
+
+
+                <div class="surface-card quick-card">
+
+                    <span class="eyebrow">QUICK ACCESS</span>
+                    <h2>Explore your energy</h2>
+
+                    <button class="quick-link"
+                        onclick="showPage('analytics')">
+                        ◉ View analytics <b>→</b>
+                    </button>
+
+                    <button class="quick-link"
+                        onclick="showPage('forecast')">
+                        ⌁ Generate forecast <b>→</b>
+                    </button>
+
+                    <button class="quick-link"
+                        onclick="showPage('records')">
+                        ▤ Manage records <b>→</b>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= ANALYTICS ================= -->
+
+        <section id="analyticsPage" class="page-section">
+
+            <div class="section-title">
+                <div>
+                    <span class="eyebrow">DATA VISUALIZATION</span>
+                    <h2>Consumption analytics</h2>
+                    <p class="section-description">
+                        Analyze historical electricity consumption
+                        and machine-learning predictions.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ACTUAL VS PREDICTED CHART -->
+
+            <div class="surface-card chart-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">ENERGY PERFORMANCE</span>
+                        <h2>Energy consumption trend</h2>
+                        <p>Actual usage versus predicted usage.</p>
+                    </div>
+
+                    <span class="chart-badge">
+                        ACTUAL VS PREDICTED
+                    </span>
+
+                </div>
+
+                <div class="chart-box main-analytics-chart">
+                    <canvas id="consumptionChart"></canvas>
+                </div>
+
+                <div class="chart-legend">
+                    <span>
+                        <i class="legend-dot actual-dot"></i>
+                        Actual consumption
+                    </span>
+
+                    <span>
+                        <i class="legend-dot predicted-dot"></i>
+                        Predicted consumption
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- DAILY AND DISTRIBUTION CHARTS -->
+
+            <div class="content-grid">
+
+                <div class="surface-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Daily consumption</h2>
+                            <p>Compare daily energy usage.</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-box secondary-chart">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="surface-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Consumption distribution</h2>
+                            <p>Understand your energy usage distribution.</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-box secondary-chart">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONTHLY COMPARISON -->
+
+            <div class="surface-card chart-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">LONG-TERM ANALYSIS</span>
+                        <h2>Monthly consumption comparison</h2>
+                        <p>
+                            Compare historical and forecasted
+                            monthly energy consumption.
+                        </p>
+                    </div>
+
+                    <span class="chart-badge">
+                        MONTHLY ANALYSIS
+                    </span>
+
+                </div>
+
+                <div class="chart-box secondary-chart">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MODULE 4 STATISTICAL INTELLIGENCE ================= -->
+        <section id="statisticsPage" class="page-section">
+            <div class="section-title">
+                <div>
+                    <span class="eyebrow">MATHEMATICAL INTELLIGENCE · MODULE 4</span>
+                    <h2>Statistics Lab</h2>
+                    <p class="section-description">A focused mathematical workspace for applying one selected syllabus concept to real electricity data.</p>
+                </div>
+                <button class="primary-button" id="openLeastSquaresLabBtn" onclick="location.hash='leastSquares'">Open Least Squares Lab →</button>
+            </div>
+            <div class="surface-card stats-intro">
+                <div>
+                    <span class="eyebrow">OUR SELECTED CONCEPT</span>
+                    <h2>Least Squares Method · Linear Regression</h2>
+                    <p>Instead of implementing every topic in Module 4, ELECTRA focuses on one method in depth. Explore the mathematical formulas, enter your own data, calculate the best-fit line, inspect residual errors and estimate consumption for a chosen X value.</p>
+                </div>
+                <div class="stats-status">One concept. Real calculations. Interactive learning.</div>
+            </div>
+            <div class="surface-card ls-intro">
+                <div><span class="eyebrow">THE OBJECTIVE</span><h2>Find the line that minimizes the sum of squared errors</h2>
+                <p>Use uploaded electricity readings or your own sample points. The backend calculates the regression equation and returns the full working table.</p></div>
+                <div class="ls-equation">y = a + bx</div>
+            </div>
+        </section>
+
+        <!-- ================= INTERACTIVE LEAST SQUARES LAB ================= -->
+        <section id="leastSquaresPage" class="page-section">
+            <div class="section-title">
+                <div>
+                    <span class="eyebrow">MODULE 4 · SELECTED MATHEMATICAL CONCEPT</span>
+                    <h2>Interactive Least Squares Lab</h2>
+                    <p class="section-description">Explore how the best-fit straight line is calculated from electricity consumption data.</p>
+                </div>
+                <button class="primary-button" id="loadLeastSquaresDataBtn">Use uploaded energy data ↗</button>
+            </div>
+
+            <div class="surface-card ls-intro">
+                <div><span class="eyebrow">THE MATHEMATICAL MODEL</span><h2>Fit a straight line to observed readings</h2>
+                <p>Enter your own X and Y values, or load the uploaded electricity dataset. ELECTRA calculates the slope, intercept, fitted values and residual errors using the least-squares formulas.</p></div>
+                <div class="ls-equation">y = a + bx</div>
+            </div>
+
+            <div class="ls-workspace-grid">
+                <div class="surface-card">
+                    <div class="card-heading"><div><span class="eyebrow">STEP 1 · INPUT</span><h2>Enter data points</h2></div></div>
+                    <p class="ls-help">X can represent day number; Y represents consumption in kWh. Add at least two points with different X values.</p>
+                    <div class="ls-input-table-wrap"><table class="ls-input-table"><thead><tr><th>Point</th><th>X</th><th>Y (kWh)</th><th></th></tr></thead><tbody id="leastSquaresInputRows"></tbody></table></div>
+                    <div class="ls-actions"><button class="secondary-button" id="addLeastSquaresRowBtn">+ Add point</button><button class="secondary-button" id="sampleLeastSquaresBtn">Load sample</button></div>
+                    <div class="ls-predict-row"><label for="leastSquaresPredictX">Predict Y at X =</label><input id="leastSquaresPredictX" type="number" step="any" value="5"></div>
+                    <button class="primary-button ls-calculate-btn" id="calculateLeastSquaresBtn">Calculate best-fit line →</button>
+                    <p class="ls-status" id="leastSquaresStatus" aria-live="polite">Enter values and calculate to see the result.</p>
+                </div>
+
+                <div class="surface-card">
+                    <div class="card-heading"><div><span class="eyebrow">STEP 2 · RESULT</span><h2>Regression equation</h2></div></div>
+                    <div class="ls-result-equation" id="leastSquaresEquation">y = a + bx</div>
+                    <div class="ls-metric-grid">
+                        <div><span>Slope (b)</span><strong id="leastSquaresSlope">--</strong></div>
+                        <div><span>Intercept (a)</span><strong id="leastSquaresIntercept">--</strong></div>
+                        <div><span>R²</span><strong id="leastSquaresR2">--</strong></div>
+                        <div><span>SSE</span><strong id="leastSquaresSSE">--</strong></div>
+                        <div><span>MAE</span><strong id="leastSquaresMAE">--</strong></div>
+                        <div><span>RMSE</span><strong id="leastSquaresRMSE">--</strong></div>
+                    </div>
+                    <div class="ls-prediction-result" id="leastSquaresPrediction">Prediction will appear here.</div>
+                </div>
+            </div>
+
+            <div class="surface-card chart-card">
+                <div class="card-heading"><div><span class="eyebrow">STEP 3 · VISUALIZATION</span><h2>Observed points and least-squares line</h2><p>Move between input values and see how the fitted line changes.</p></div><span class="chart-badge">BEST-FIT LINE</span></div>
+                <div class="chart-box main-analytics-chart"><canvas id="leastSquaresChart"></canvas></div>
+            </div>
+
+            <div class="surface-card">
+                <div class="card-heading"><div><span class="eyebrow">STEP 4 · SHOW THE WORKING</span><h2>Calculation table</h2><p>Each row shows X, Y, X², XY, fitted Y and residual.</p></div></div>
+                <div class="table-responsive"><table class="stats-table ls-results-table"><thead><tr><th>#</th><th>X</th><th>Y</th><th>X²</th><th>XY</th><th>Fitted Y</th><th>Residual</th><th>Residual²</th></tr></thead><tbody id="leastSquaresResultRows"><tr><td colspan="8">Calculate a result to display the working.</td></tr></tbody></table></div>
+                <div class="ls-formula-note"><strong>Formula used</strong><br> b = [nΣXY − (ΣX)(ΣY)] / [nΣX² − (ΣX)²]<br> a = Ȳ − bX̄<br> SSE = Σ(Y − Ŷ)²</div>
+            </div>
+        </section>
+
+        <!-- ================= FORECAST ================= -->
+
+        <section id="forecastPage" class="page-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span class="eyebrow">PREDICTIVE INTELLIGENCE</span>
+
+                    <h2>Electricity forecasting</h2>
+
+                    <p class="section-description">
+                        Predict future electricity demand using
+                        the Least Squares Linear Regression model (y = a + bx).
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- FORECAST INTRODUCTION -->
+
+            <div class="surface-card forecast-panel">
+
+                <div class="forecast-placeholder">
+
+                    <div class="forecast-icon">⚡</div>
+
+                    <h3>Forecasting engine</h3>
+
+                    <p>
+                        Upload your electricity dataset from the
+                        Energy Records section to generate future
+                        consumption predictions.
+                    </p>
+
+                    <button class="primary-button"
+                        onclick="showPage('records')">
+                        Upload electricity dataset →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORECAST SUMMARY CARDS -->
+
+            <div class="section-title">
+
+                <div>
+                    <span class="eyebrow">FORECAST PERFORMANCE</span>
+                    <h2>Prediction summary</h2>
+                    <p class="section-description">
+                        Compare actual and predicted energy consumption.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="forecastSummaryCards">
+
+                <div class="metric-grid">
+
+                    <div class="metric-card blue-card">
+                        <div class="metric-top">
+                            <div class="metric-icon">⚡</div>
+                            <span class="metric-caption">ACTUAL TOTAL</span>
+                        </div>
+
+                        <h3>-- kWh</h3>
+                        <p>Historical consumption</p>
+                    </div>
+
+
+                    <div class="metric-card purple-card">
+                        <div class="metric-top">
+                            <div class="metric-icon">⌁</div>
+                            <span class="metric-caption">PREDICTED TOTAL</span>
+                        </div>
+
+                        <h3>-- kWh</h3>
+                        <p>Forecast consumption</p>
+                    </div>
+
+
+                    <div class="metric-card green-card">
+                        <div class="metric-top">
+                            <div class="metric-icon">◷</div>
+                            <span class="metric-caption">PREDICTED AVERAGE</span>
+                        </div>
+
+                        <h3>-- kWh</h3>
+                        <p>Average predicted usage</p>
+                    </div>
+
+
+                    <div class="metric-card orange-card">
+                        <div class="metric-top">
+                            <div class="metric-icon">↗</div>
+                            <span class="metric-caption">FORECAST CHANGE</span>
+                        </div>
+
+                        <h3>-- %</h3>
+                        <p>Change compared with actual average</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORECAST RESULTS -->
+
+            <div class="surface-card chart-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">PREDICTION RESULTS</span>
+                        <h2>Forecast results</h2>
+                        <p>
+                            Review predicted electricity consumption
+                            and model evaluation.
+                        </p>
+                    </div>
+
+                    <span class="chart-badge">
+                        MACHINE LEARNING
+                    </span>
+
+                </div>
+
+                <div class="forecast-results-area">
+
+                    <div class="forecast-placeholder">
+                        <div class="forecast-icon">⌁</div>
+
+                        <h3>Waiting for forecast</h3>
+
+                        <p>
+                            Generate a daily or monthly forecast
+                            to view prediction results here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= RECORDS ================= -->
+
+        <section id="recordsPage" class="page-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span class="eyebrow">DATA MANAGEMENT</span>
+                    <h2>Electricity records</h2>
+
+                    <p class="section-description">
+                        Upload and manage your historical electricity data.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- CSV UPLOAD -->
+
+            <div class="surface-card upload-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">DATA IMPORT</span>
+                        <h2>Upload electricity dataset</h2>
+
+                        <p>
+                            Select a CSV file containing date and
+                            consumption columns.
+                        </p>
+                    </div>
+
+                    <div class="heading-symbol">⇧</div>
+
+                </div>
+
+
+                <div class="upload-dropzone">
+
+                    <div class="upload-icon">⇧</div>
+
+                    <h3>Import your dataset</h3>
+
+                    <p>
+                        Choose a CSV file from your computer.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="csvFile"
+                        accept=".csv"
+                    >
+
+                    <button
+                        id="uploadButton"
+                        class="primary-button">
+                        Upload dataset
+                    </button>
+
+                    <p id="uploadStatus" class="status-message">
+                        No dataset uploaded yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECORDS TABLE -->
+
+            <div class="surface-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">DATASET HISTORY</span>
+                        <h2>Uploaded records</h2>
+
+                        <p>
+                            View your electricity consumption history.
+                        </p>
+                    </div>
+
+                    <span id="recordsCount" class="count-badge">
+                        0 records
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>SL. NO.</th>
+                                <th>DATE</th>
+                                <th>CONSUMPTION (kWh)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recordsTableBody">
+
+                            <tr>
+                                <td colspan="3" class="empty-cell">
+                                    Upload a dataset to view records.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reportsPage" class="page-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span class="eyebrow">ENERGY REPORTING</span>
+                    <h2>Reports and summaries</h2>
+
+                    <p class="section-description">
+                        Review energy statistics and export professional reports.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- REPORT METRICS -->
+
+            <div class="metric-grid report-metrics">
+
+                <div class="metric-card blue-card">
+
+                    <div class="metric-top">
+                        <div class="metric-icon">▤</div>
+                        <span class="metric-caption">TOTAL RECORDS</span>
+                    </div>
+
+                    <h3 id="reportRecords">0</h3>
+                    <p>Uploaded readings</p>
+
+                </div>
+
+
+                <div class="metric-card purple-card">
+
+                    <div class="metric-top">
+                        <div class="metric-icon">⚡</div>
+                        <span class="metric-caption">TOTAL USAGE</span>
+                    </div>
+
+                    <h3 id="reportConsumption">0 kWh</h3>
+                    <p>Historical consumption</p>
+
+                </div>
+
+
+                <div class="metric-card green-card">
+
+                    <div class="metric-top">
+                        <div class="metric-icon">◷</div>
+                        <span class="metric-caption">AVERAGE USAGE</span>
+                    </div>
+
+                    <h3 id="reportAverage">0 kWh</h3>
+                    <p>Daily average</p>
+
+                </div>
+
+
+                <div class="metric-card orange-card">
+
+                    <div class="metric-top">
+                        <div class="metric-icon">₹</div>
+                        <span class="metric-caption">ESTIMATED BILL</span>
+                    </div>
+
+                    <h3 id="reportBill">₹ 0</h3>
+                    <p>Estimated electricity cost</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DOWNLOAD CENTER -->
+
+            <div class="surface-card download-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">REPORT CENTER</span>
+                        <h2>Download your reports</h2>
+
+                        <p>
+                            Export your electricity data,
+                            forecasts and performance summaries.
+                        </p>
+                    </div>
+
+                    <div class="heading-symbol">⇩</div>
+
+                </div>
+
+
+                <div class="download-actions">
+
+                    <button
+                        id="downloadRecordsButton"
+                        class="primary-button">
+                        ↓ Download records CSV
+                    </button>
+
+
+                    <button
+                        id="downloadForecastButton"
+                        class="secondary-button">
+                        ↓ Download forecast CSV
+                    </button>
+
+
+                    <button
+                        id="downloadPDFButton"
+                        class="primary-button">
+                        ↓ Download PDF report
+                    </button>
+
+                </div>
+
+
+                <p id="reportStatus" class="status-message">
+                    Upload a dataset to generate your reports.
+                </p>
+
+            </div>
+
+
+            <!-- REPORT INFORMATION -->
+
+            <div class="surface-card overview-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">REPORT INFORMATION</span>
+                        <h2>About your energy report</h2>
+                    </div>
+
+                    <div class="heading-symbol">▧</div>
+
+                </div>
+
+                <p>
+                    Your ELECTRA report summarizes historical electricity
+                    consumption, estimated electricity costs and
+                    machine-learning forecast results. Use the exported
+                    files for documentation and further analysis.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="app-footer">
+
+            <span>⚡ ELECTRA 3.0</span>
+
+            <span>
+                Intelligent Energy Management © 2026
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- APPLICATION SCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
